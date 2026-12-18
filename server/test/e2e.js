@@ -38,6 +38,7 @@ async function waitUp() {
     try { if ((await fetch(`${BASE}/api/health`)).ok) return; } catch {}
     await sleep(100);
   }
+  if (process.env.GITHUB_ACTIONS) console.log(`::error title=API did not start::${logs.join(' ').replace(/\r?\n/g, ' ').slice(-1500)}`);
   throw new Error('API did not start');
 }
 
@@ -59,7 +60,12 @@ async function chat(cookie, message, conversationId = null) {
 let passed = 0;
 async function t(name, fn) {
   try { await fn(); passed++; console.log(`  ok   ${name}`); }
-  catch (err) { console.log(`  FAIL ${name}\n       ${err.message}`); process.exitCode = 1; }
+  catch (err) {
+    console.log(`  FAIL ${name}\n       ${err.message}`);
+    // on GitHub Actions, also as an annotation (shown on the run page without opening the log)
+    if (process.env.GITHUB_ACTIONS) console.log(`::error title=${name.replace(/[:,\n]/g, ' ')}::${String(err.message).replace(/\r?\n/g, ' ')}`);
+    process.exitCode = 1;
+  }
 }
 
 try {
