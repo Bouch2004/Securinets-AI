@@ -1,0 +1,21 @@
+# TLS certificates are automatic once SITE_DOMAIN points at this server.
+{$SITE_DOMAIN} {
+	encode zstd gzip
+
+	request_body {
+		max_size 64KB
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+
+	reverse_proxy api:8787 {
+		# answers stream word by word: don't buffer them
+		flush_interval -1
+		transport http {
+			read_timeout 150s
+		}
+	}
+}

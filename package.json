@@ -1,0 +1,46 @@
+{
+  "name": "securinets-ai",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "api": "node --env-file-if-exists=.env.local server/index.js",
+    "api:watch": "node --watch --env-file-if-exists=.env.local server/index.js",
+    "mock-ctfd": "node server/dev/mockCtfd.js",
+    "admin": "node --env-file-if-exists=.env.local server/admin.js",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node server/test/e2e.js",
+    "start": "node server/index.js",
+    "host": "vite build && node --env-file-if-exists=.env.local --env-file=.env.host.local server/index.js",
+    "host:admin": "node --env-file-if-exists=.env.local --env-file=.env.host.local server/admin.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/schibsted-grotesk": "^5.3.1",
+    "@fontsource/martian-mono": "^5.3.1",
+    "@fontsource/reenie-beanie": "^5.3.1",
+    "highlight.js": "^11.13.0",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "rehype-highlight": "^7.0.2",
+    "remark-gfm": "^4.0.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^5.2.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^7.3.8"
+  },
+  "overrides": {
+    "rollup": "npm:@rollup/wasm-node@^4"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

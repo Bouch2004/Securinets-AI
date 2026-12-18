@@ -1,0 +1,37 @@
+# docker compose up -d --build
+# Needs: deploy/.env (copy deploy/.env.example) and deploy/secrets/gemini_keys.txt (one key per line, git-ignored, sent separately).
+services:
+  api:
+    build: .
+    restart: unless-stopped
+    env_file: deploy/.env
+    environment:
+      GEMINI_API_KEYS_FILE: /run/secrets/gemini_keys
+    secrets: [gemini_keys]
+    volumes:
+      - ai-data:/data
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    expose: ["8787"]
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    env_file: deploy/.env
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on: [api]
+
+secrets:
+  gemini_keys:
+    file: deploy/secrets/gemini_keys.txt
+
+volumes:
+  ai-data:
+  caddy-data:
+  caddy-config:

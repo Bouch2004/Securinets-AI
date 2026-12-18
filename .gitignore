@@ -1,0 +1,20 @@
+node_modules
+dist
+.DS_Store
+
+# local settings: .env.local, .env.host.local
+*.local
+deploy/.env
+
+# the Gemini keys: sent to the server owner directly, never committed
+deploy/secrets/*
+!deploy/secrets/gemini_keys.example.txt
+
+# player data: the database, test accounts
+data
+
+# not part of the app
+backup
+*.zip
+.claude
+graphify-out
