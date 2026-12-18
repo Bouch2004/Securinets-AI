@@ -163,7 +163,7 @@ Built and tested (`npm test`: 21 attack tests against the mock CTFd and a fake m
 
 Still to do:
 1. Point `CTFD_URL` at the real platform and sign in with a test account.
-2. Put all the keys from the sheet into `deploy/secrets/gemini_keys.txt`.
+2. Put the keys file the organizers send into `deploy/secrets/gemini_keys.txt`.
 3. Run a load test with 80 simulated players.
 4. Run an internal pentest by club members.
 5. Have a rehearsal: sign in, use up a quota, then revoke mid-chat.

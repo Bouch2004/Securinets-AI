@@ -17,7 +17,7 @@ This is for whoever runs the server for the event. The app is built and tested; 
    - the platform's URL (`https://…`);
    - whether it runs in **users mode or teams mode** (if teams mode and players without a team must be refused, set `CTFD_REQUIRE_TEAM=true`);
    - one **test account** on the platform, to try the sign-in.
-2. **Get more Gemini keys.** There is **only one key** right now (the `gemini_keys.txt` you were sent), so every player would share it and hit Google's limit fast. The sheet `API Keys Sheet.xlsx` is an empty template for collecting them: each club member makes keys at https://aistudio.google.com/apikey with their own Google account (keys from different accounts have separate limits). Aim for at least one key per 2–3 players. Paste them into `deploy/secrets/gemini_keys.txt`, one per line.
+2. **Put the Gemini keys in place.** The organizers send you the keys file `gemini_keys.txt` privately. Put it in `deploy/secrets/` (one key per line; lines starting with `#` are ignored). If you get more keys later, add them to the same file, then restart and run `admin move-key all` (see "API keys" below).
 3. **Get a server:** a small Linux VM (2 vCPU, 4 GB) with Docker, and a domain (for example `ai.securinets.tn`) pointing at it. Open only ports 80 and 443.
 4. **Configure:** `cp deploy/.env.example deploy/.env`, then fill in `SITE_DOMAIN`, `PUBLIC_ORIGIN`, `CTFD_URL`, `CTFD_REQUIRE_TEAM` and `QUOTA`.
 5. **Start it:** `docker compose up -d --build`. Caddy gets the HTTPS certificate by itself.
