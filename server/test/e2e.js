@@ -122,8 +122,10 @@ try {
 
   await t('a flood of bad sign-ins from one IP does not block others', async () => {
     const flood = await Promise.all(Array.from({ length: 200 }, (_, i) => login(`spam${i}`, 'x', '10.0.0.66')));
-    const busy = flood.filter((f) => f.r.status === 429).length;
-    assert.ok(busy >= 180, `only ${busy} of 200 were turned away`);
+    // the guarantee: at most LOGIN_FAILS_PER_IP_MINUTE (60) failures plus LOGIN_QUEUE_PER_IP (8) waiting
+    // reach the platform; how many of those 68 are used depends on how fast the machine is
+    const reached = flood.filter((f) => f.r.status !== 429).length;
+    assert.ok(reached <= 60 + 8, `${reached} of 200 reached the platform`);
     const t0 = Date.now();
     const ok = await login('alice', 'alice-pass', '10.0.0.7');
     assert.equal(ok.r.status, 200);
