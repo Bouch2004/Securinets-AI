@@ -12,7 +12,9 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm test
+      - name: npm test
+        run: |
+          npm test > test.log 2>&1 && cat test.log || { cat test.log; echo "::error title=npm test::$(tail -c 3000 test.log | tr '\n' ' ')"; exit 1; }
       - run: npm run build
       - name: No API key in the built site
         run: "! grep -rlE 'AIza[0-9A-Za-z_-]{35}|AQ\\.[0-9A-Za-z_-]{20,}' dist"
